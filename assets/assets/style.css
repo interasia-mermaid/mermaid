@@ -1,0 +1,116 @@
+/* 做人魚的人 — salt, newsprint, brackish water, one enamel red. No green. */
+:root{
+  --salt:#f4f1e8; --paper:#faf8f2; --ink:#1e1c19; --ink-2:#4b463e; --news:#857d70;
+  --brackish:#ddd4ad; --ochre:#9c7f45; --enamel:#b23a2b;
+  --latin:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --hk:"Newsreader","Noto Serif HK","Songti TC","PMingLiU",serif;
+  --jp:"Newsreader","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --th:"Newsreader","Noto Serif Thai",Tahoma,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--salt:#1b1916;--paper:#221f1b;--ink:#ebe5d5;--ink-2:#c4bca8;--news:#958c7a;--brackish:#4a4433;--ochre:#c2a366;--enamel:#d0594a}
+}
+*{box-sizing:border-box}
+html{background:var(--salt);color:var(--ink);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font:400 1.0625rem/1.65 var(--latin)}
+:lang(zh-HK){font-family:var(--hk)}
+:lang(ja){font-family:var(--jp)}
+:lang(th){font-family:var(--th)}
+:lang(en),:lang(id){font-family:var(--latin)}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration-color:var(--brackish);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration-color:var(--enamel)}
+:focus-visible{outline:2px solid var(--enamel);outline-offset:3px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:var(--paper);padding:.5rem .75rem;z-index:10}
+
+/* header & footer */
+header.site{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.5rem;padding:1.1rem 1.25rem;border-bottom:1px solid var(--brackish);font-size:.9rem}
+header.site .home{text-decoration:none;font-weight:600;letter-spacing:.12em;margin-right:auto}
+header.site .pages{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem}
+header.site .pages a{text-decoration:none;color:var(--ink-2)}
+header.site .pages a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--enamel)}
+.langs{display:flex;flex-wrap:wrap;gap:.1rem}
+.langs button{appearance:none;border:0;background:none;font:inherit;font-size:.85rem;color:var(--news);padding:.15rem .45rem;cursor:pointer}
+.langs button[aria-pressed="true"]{color:var(--ink);box-shadow:inset 0 -1px 0 var(--enamel)}
+footer.site{border-top:1px solid var(--brackish);padding:1.5rem 1.25rem 2.5rem;font-size:.8rem;color:var(--news);text-align:center}
+footer.site p{margin:.25rem 0}
+
+/* layout */
+.wrap{max-width:38rem;margin:0 auto;padding:2.5rem 1.25rem 5rem}
+.page-title{font-weight:500;font-size:clamp(1.8rem,5vw,2.4rem);letter-spacing:.12em;margin:1rem 0 1.5rem}
+.intro{color:var(--ink-2);margin:.25rem 0}
+.hint{font-size:.9rem;color:var(--news);margin:.5rem 0}
+.toggle{margin-top:1.25rem;appearance:none;background:none;border:1px solid var(--brackish);color:var(--ink-2);font:inherit;font-size:.85rem;padding:.25rem .8rem;cursor:pointer}
+.toggle:hover{border-color:var(--news)}
+.notice{color:var(--ink-2);border-left:2px solid var(--brackish);padding-left:1rem;margin:1.5rem 0}
+.check{background:var(--paper);border:1px dashed var(--enamel);padding:1rem;font:.8rem/1.5 ui-monospace,monospace;white-space:pre-wrap}
+
+/* home */
+.home-title{font-family:var(--hk);font-weight:600;font-size:clamp(2.2rem,8vw,3.6rem);letter-spacing:.2em;text-align:center;margin:2rem 0 2.5rem}
+.ep-wrap{display:flex;justify-content:center}
+.epigraph{margin:0;color:var(--ink-2);font-size:.98rem;line-height:1.9}
+@media (min-width:48rem){.epigraph{writing-mode:vertical-rl;height:23rem;line-height:2.15;letter-spacing:.12em}}
+.ep-label{font-size:.85rem;color:var(--news);text-align:center;max-width:30rem;margin:1.25rem auto 3.5rem}
+.chooser{display:grid;grid-template-columns:repeat(auto-fit,minmax(12.5rem,1fr));gap:1px;background:var(--brackish);border:1px solid var(--brackish);margin:0 0 3.5rem}
+.chooser button{appearance:none;border:0;background:var(--paper);color:var(--ink);text-align:left;padding:1rem 1.1rem 1.15rem;cursor:pointer;font:inherit}
+.chooser button[aria-pressed="true"]{box-shadow:inset 3px 0 0 var(--enamel)}
+.chooser .name{display:block;font-size:1.15rem;margin-bottom:.35rem}
+.chooser .avail{display:block;font-size:.82rem;line-height:1.6;color:var(--ink-2)}
+.chooser button:lang(th) .avail{line-height:1.85}
+.about h2,.excerpt h2{font-size:.8rem;letter-spacing:.22em;color:var(--news);font-weight:500;margin:0 0 1rem}
+.about p{font-size:1.08rem}
+.about :lang(zh-HK) p,.about :lang(ja) p{line-height:1.95;text-align:justify}
+.about :lang(th) p{line-height:2.05}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin:1.5rem 0 2rem}
+.cta a{text-decoration:none;border-bottom:1px solid var(--enamel);padding-bottom:.1rem}
+.book{color:var(--ink-2);font-size:.95rem;margin:0 0 3.5rem}
+.excerpt{border-top:1px solid var(--brackish);padding-top:2.5rem}
+
+/* reader */
+.reader{margin-top:2.5rem}
+.reader h2{font:400 .85rem/1 var(--latin);letter-spacing:.35em;text-align:center;color:var(--news);margin-block:3.5rem 2rem;margin-inline:0}
+.reader section:first-child h2{margin-block-start:1rem}
+.para{position:relative;margin-block-end:1.15em}
+.para p{margin:0}
+.text:lang(zh-HK) p,.text:lang(ja) p{text-align:justify;line-height:1.95;letter-spacing:.03em}
+.text:lang(th) p{line-height:2.05}
+.kou{color:var(--enamel)}
+.kou-mark{position:absolute;left:-2.75rem;top:.05em;color:var(--enamel);font-family:var(--hk);font-weight:600;font-size:1.05rem}
+@media (max-width:46rem){.kou-mark{left:auto;right:-1.05rem;font-size:.9rem}}
+.cross{appearance:none;border:0;background:none;color:var(--news);opacity:.55;font:inherit;font-family:var(--latin);font-size:.85em;padding:0 .15em;cursor:pointer}
+.cross:hover,.cross[aria-expanded="true"]{opacity:1;color:var(--enamel)}
+.others{margin:.9rem 0 1.6rem;padding-left:1rem;border-left:2px solid var(--brackish)}
+.alt{margin:0 0 1rem;color:var(--ink-2);font-size:.95em}
+.alt:lang(zh-HK),.alt:lang(ja){line-height:1.9}
+.alt:lang(th){line-height:2}
+.alt .tag{display:block;font-size:.7rem;letter-spacing:.1em;color:var(--news);margin-bottom:.2rem}
+.rest{margin-top:3rem;text-align:center;color:var(--news);letter-spacing:.1em}
+
+/* vertical reading (Chinese, Japanese) */
+.vertical .wrap{max-width:62rem}
+.vertical .reader .text{writing-mode:vertical-rl;height:min(36rem,76vh);overflow-x:auto;overflow-y:hidden;padding-block-end:1rem}
+.vertical .reader h2{text-orientation:upright;letter-spacing:.12em}
+.vertical .text p{letter-spacing:.06em}
+.vertical .cross,.vertical .kou-mark,.vertical .others{display:none}
+
+/* prose pages */
+.prose h2{font-weight:500;font-size:1.1rem;margin:3rem 0 1rem}
+.prose p{margin:0 0 1.1em}
+.prose:lang(zh-HK) p,.prose:lang(ja) p{text-align:justify;line-height:1.95;letter-spacing:.03em}
+.prose:lang(th) p{line-height:2.05}
+
+/* media */
+.media-list{margin-top:3rem;display:grid;gap:2.5rem}
+.media{margin:0}
+.media img,.media iframe,.media audio{display:block;width:100%}
+.media iframe{aspect-ratio:16/9;border:0}
+.play{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:var(--ink);cursor:pointer;overflow:hidden}
+.play img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.play-icon{position:absolute;inset:0;display:grid;place-items:center;font-size:2rem;color:#faf8f2}
+.media figcaption{font-size:.88rem;color:var(--ink-2);margin-top:.6rem;line-height:1.6}
+.media .credit{display:block;color:var(--news);font-size:.8rem;margin-top:.2rem}
+
+/* credits */
+.credits dt{font-size:.8rem;letter-spacing:.15em;color:var(--news);margin-top:1.75rem}
+.credits dd{margin:.3rem 0 0;font-size:1.1rem}
